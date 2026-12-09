@@ -162,7 +162,10 @@ class ChatViewModelTest {
         val vm = vm { if (first) { first = false; flowOf(StreamEvent.NetworkError) } else flowOf(StreamEvent.TextDelta("ok"), StreamEvent.Finished) }
         vm.ask("P1")
         advanceUntilIdle()
+        assertEquals(ChatError.Network, vm.state.value.error)
         vm.ask("P2")
+        // Cleared as soon as the new question goes, not only when its answer ends.
+        assertEquals(null, vm.state.value.error)
         advanceUntilIdle()
         assertEquals(null, vm.state.value.error)
         assertEquals("ok", vm.state.value.messages.last().text)
