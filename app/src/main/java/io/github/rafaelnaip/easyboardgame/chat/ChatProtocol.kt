@@ -20,6 +20,10 @@ sealed interface StreamEvent {
     /** Friendly message already in the user's language (the server writes it). */
     data class Failure(val message: String) : StreamEvent
     data object Finished : StreamEvent
+    /** No connection, or it dropped before the answer ended. */
+    data object NetworkError : StreamEvent
+    /** An error status without a friendly message (proxy page, 502…). */
+    data class HttpError(val status: Int) : StreamEvent
 }
 
 /**
