@@ -13,4 +13,28 @@
         <item quantity="other">%d players</item>
     </plurals>
     <string name="catalog_minutes">%d min</string>
+    <string name="chat_back">Back to catalog</string>
+    <string name="chat_key">Key</string>
+    <string name="chat_empty_title">Ask about any rule of %1$s</string>
+    <string name="chat_empty_description">I answer only with what is in the rulebook and show the section and page I took it from.</string>
+    <string name="chat_suggestion_learn">Teach me to play from scratch</string>
+    <string name="chat_suggestion_turn">How does a turn work?</string>
+    <string name="chat_suggestion_win">How do you win?</string>
+    <string name="chat_input_label">Your question</string>
+    <string name="chat_placeholder">Ask about a rule…</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_pending">Checking the manual…</string>
+    <string name="chat_error_title">I couldn’t answer</string>
+    <string name="chat_error_needs_key">To chat, paste your Anthropic key.</string>
+    <string name="chat_error_open_key">Add key</string>
+    <string name="chat_error_network">The connection dropped before the answer ended. Try again.</string>
+    <string name="chat_error_http">The server answered with error %1$d. Try again in a moment.</string>
+    <string name="chat_citation">Source: %1$s</string>
+    <string name="key_title">Anthropic key</string>
+    <string name="key_label">Your Anthropic key</string>
+    <string name="key_save">Save key</string>
+    <string name="key_saved">Saved key: %1$s</string>
+    <string name="key_forget">Forget key</string>
+    <string name="key_invalid">This key doesn’t look right. Paste the whole key, without spaces.</string>
+    <string name="key_explanation">The key is saved only on this phone, encrypted. It goes with each question to our server, which passes it on to Anthropic and doesn’t store it. Questions are billed to your Anthropic account.</string>
 </resources>

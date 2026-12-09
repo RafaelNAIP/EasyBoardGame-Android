@@ -15,4 +15,28 @@
         <item quantity="other">%d jogadores</item>
     </plurals>
     <string name="catalog_minutes">%d min</string>
+    <string name="chat_back">Voltar ao catálogo</string>
+    <string name="chat_key">Chave</string>
+    <string name="chat_empty_title">Pergunte qualquer regra de %1$s</string>
+    <string name="chat_empty_description">Respondo só com o que está no manual e mostro a seção e a página de onde tirei.</string>
+    <string name="chat_suggestion_learn">Me ensina a jogar do zero</string>
+    <string name="chat_suggestion_turn">Como funciona um turno?</string>
+    <string name="chat_suggestion_win">Como se vence?</string>
+    <string name="chat_input_label">Sua pergunta</string>
+    <string name="chat_placeholder">Pergunte uma regra…</string>
+    <string name="chat_send">Enviar</string>
+    <string name="chat_pending">Consultando o manual…</string>
+    <string name="chat_error_title">Não consegui responder</string>
+    <string name="chat_error_needs_key">Para conversar, cole a sua chave da Anthropic.</string>
+    <string name="chat_error_open_key">Colocar chave</string>
+    <string name="chat_error_network">A conexão caiu antes da resposta terminar. Tente de novo.</string>
+    <string name="chat_error_http">O servidor respondeu com erro %1$d. Tente de novo em instantes.</string>
+    <string name="chat_citation">Fonte: %1$s</string>
+    <string name="key_title">Chave da Anthropic</string>
+    <string name="key_label">Sua chave da Anthropic</string>
+    <string name="key_save">Salvar chave</string>
+    <string name="key_saved">Chave salva: %1$s</string>
+    <string name="key_forget">Esquecer chave</string>
+    <string name="key_invalid">Essa chave não parece certa. Cole a chave inteira, sem espaços.</string>
+    <string name="key_explanation">A chave fica salva só neste aparelho, cifrada. Ela vai junto de cada pergunta para o nosso servidor, que a repassa à Anthropic e não guarda. As perguntas são cobradas na sua conta da Anthropic.</string>
 </resources>
