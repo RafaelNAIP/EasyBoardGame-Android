@@ -1,0 +1,4 @@
+# LF everywhere (the CI runs on Linux; gradlew breaks with CRLF), CRLF for Windows scripts.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen text in Portuguese (default). values-en has the same keys in English. -->
+<resources>
+    <string name="app_name">EasyBoardGame</string>
+    <string name="catalog_loading">Carregando os jogos…</string>
+</resources>
