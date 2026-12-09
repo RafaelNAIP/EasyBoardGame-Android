@@ -22,6 +22,8 @@ class CitationsTest {
             "Glossário de símbolos" to "Glossário de símbolos",
             "  3. Turno ,  p.3 " to "§3 · p. 3",
             "3. Compre 2 cartas, p. 3" to "§3 · p. 3",
+            // Not in the site's table: the last page wins when there are two.
+            "3. Turno, p. 3, p. 5" to "§3 · p. 5",
         )
         assertEquals(cases.map { it.second }, cases.map { citationLabel(it.first) })
     }
