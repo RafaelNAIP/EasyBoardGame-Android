@@ -5,9 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -18,6 +16,7 @@ import io.github.rafaelnaip.easyboardgame.catalog.CatalogLoader
 import io.github.rafaelnaip.easyboardgame.catalog.CatalogViewModel
 import io.github.rafaelnaip.easyboardgame.net.UrlConnectionHttp
 import io.github.rafaelnaip.easyboardgame.ui.CatalogScreen
+import io.github.rafaelnaip.easyboardgame.ui.theme.EbgTheme
 
 /** Entry point: the catalog, loaded from the EasyBoardGame server. Dark theme only, like the site. */
 class MainActivity : ComponentActivity() {
@@ -25,8 +24,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val loader = CatalogLoader(BuildConfig.SERVER_URL, UrlConnectionHttp())
         setContent {
-            // Site tokens (docs/DESIGN.md) come in their own step; Material's dark scheme until then.
-            MaterialTheme(colorScheme = darkColorScheme()) {
+            EbgTheme {
                 Surface(Modifier.fillMaxSize()) {
                     val vm: CatalogViewModel = viewModel(
                         factory = viewModelFactory { initializer { CatalogViewModel(loader::load) } },
