@@ -3,4 +3,16 @@
 <resources>
     <string name="app_name">EasyBoardGame</string>
     <string name="catalog_loading">Carregando os jogos…</string>
+    <string name="catalog_empty">Nenhum jogo no catálogo ainda.</string>
+    <string name="catalog_retry">Tentar de novo</string>
+    <string name="catalog_error_network">Sem conexão. Confira a internet e tente de novo.</string>
+    <string name="catalog_error_server">O servidor não respondeu agora. Tente de novo em instantes.</string>
+    <string name="catalog_error_format">O servidor respondeu algo inesperado. Atualize o app ou tente mais tarde.</string>
+    <string name="catalog_players_range">%1$d a %2$d jogadores</string>
+    <plurals name="catalog_players_exact">
+        <item quantity="one">%d jogador</item>
+        <item quantity="many">%d jogadores</item>
+        <item quantity="other">%d jogadores</item>
+    </plurals>
+    <string name="catalog_minutes">%d min</string>
 </resources>

@@ -18,10 +18,18 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+        // The EasyBoardGame server (the site): catalog and chat come from it.
+        buildConfigField("String", "SERVER_URL", "\"https://easyboardgamevercelapp.vercel.app\"")
     }
 
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+
+    // Robolectric needs the merged resources to render Compose screens on the JVM.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -31,6 +39,12 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.activity.compose)
     implementation(libs.serialization.json)
+    implementation(libs.lifecycle.viewmodel.compose)
 
     testImplementation(libs.junit)
+    testImplementation(libs.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    debugImplementation(libs.compose.ui.test.manifest)
 }

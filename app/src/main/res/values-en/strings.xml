@@ -2,4 +2,15 @@
 <!-- Screen text in English: same keys as values/strings.xml. -->
 <resources>
     <string name="catalog_loading">Loading the games…</string>
+    <string name="catalog_empty">No games in the catalog yet.</string>
+    <string name="catalog_retry">Try again</string>
+    <string name="catalog_error_network">No connection. Check the internet and try again.</string>
+    <string name="catalog_error_server">The server didn\'t answer right now. Try again in a moment.</string>
+    <string name="catalog_error_format">The server sent something unexpected. Update the app or try later.</string>
+    <string name="catalog_players_range">%1$d to %2$d players</string>
+    <plurals name="catalog_players_exact">
+        <item quantity="one">%d player</item>
+        <item quantity="other">%d players</item>
+    </plurals>
+    <string name="catalog_minutes">%d min</string>
 </resources>
