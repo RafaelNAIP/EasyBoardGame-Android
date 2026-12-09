@@ -21,3 +21,5 @@ ficam no repositório do site: `../rulebot` (PLANO.md e docs/DESIGN.md).
 - Tema escuro e tokens semânticos do `docs/DESIGN.md` do site, contraste AA.
 - Mudou a API do servidor: atualizar `docs/CONTRATO-API.md` e os testes.
 - Nunca dar `git push` sem perguntar antes e receber um "sim".
+- Notion do usuário: **Projetos › easyboardgame › Mobile** tem PLANO (Fase D), Especificações,
+  Decisões e Arquitetura. Mudou alguma dessas coisas: atualizar a página no mesmo turno.
