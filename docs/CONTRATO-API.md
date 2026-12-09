@@ -71,5 +71,24 @@ linha útil começa com `data: `:
 
 Stream que termina sem `finish`/`[DONE]` é tratado como conexão caída.
 
-**Erros antes do stream:** JSON `{"code":"…","error":"mensagem amigável"}` com 400, 401, 404, 429 ou
-500. O app mostra o campo `error`; sem ele (ex.: página de erro de um proxy), mostra o código HTTP.
+**Erros antes do stream:** JSON `{"code":"…","error":"mensagem amigável"}`. O `error` já vem no
+idioma do `locale` do pedido e nunca traz detalhe interno. O app mostra o campo `error`; sem ele
+(ex.: página de erro de um proxy), mostra o código HTTP.
+
+| HTTP | `code` | Quando | No app |
+|---|---|---|---|
+| 400 | `invalid_request` | corpo fora do formato | não deve acontecer: o app monta o corpo |
+| 400 | `invalid_model` | `model` não é Claude, Gemini ou GPT | não acontece hoje: o app não manda `model` |
+| 400 | `model_needs_own_key` | outro modelo com a chave do servidor | não acontece: o app sempre manda a chave |
+| 400 | `question_too_long` | pergunta acima do limite de caracteres | mostra o `error` |
+| 401 | `missing_key` | sem `x-llm-key` | não acontece: sem chave o app pede a chave antes de enviar |
+| 401 | `invalid_key` | chave com formato inválido | não acontece: o app confere com a mesma regra do servidor ao salvar |
+| 404 | `game_not_found` | `gameId` fora do catálogo | mostra o `error` (jogo saiu do catálogo depois de aberto) |
+| 429 | `too_many_questions` | limite por IP do modo RAG (`Retry-After`) | mostra o `error` |
+| 500 | `manual_unavailable` | manual do jogo inválido | mostra o `error` |
+| 500 | `internal_error` | outra falha do servidor | mostra o `error` |
+
+O app não decide nada pelo `code` hoje: em todos os casos ele mostra o `error`. Chave **recusada pelo
+provedor** (formato certo, mas sem saldo ou revogada) chega **dentro** do stream, como `errorText`
+sem `code`, e também só mostra a mensagem. `GET /api/jogos` usa o mesmo formato no 500
+(`internal_error`); o app trata qualquer status diferente de 200 como falha do servidor.
