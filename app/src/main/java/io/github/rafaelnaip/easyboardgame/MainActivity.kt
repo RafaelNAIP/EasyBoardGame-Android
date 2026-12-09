@@ -1,36 +1,41 @@
 package io.github.rafaelnaip.easyboardgame
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Surface
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.rafaelnaip.easyboardgame.catalog.CatalogLoader
-import io.github.rafaelnaip.easyboardgame.catalog.CatalogViewModel
+import io.github.rafaelnaip.easyboardgame.chat.ChatClient
+import io.github.rafaelnaip.easyboardgame.key.ApiKeyStore
+import io.github.rafaelnaip.easyboardgame.key.KeystoreCipher
 import io.github.rafaelnaip.easyboardgame.net.UrlConnectionHttp
-import io.github.rafaelnaip.easyboardgame.ui.CatalogScreen
+import io.github.rafaelnaip.easyboardgame.ui.EasyBoardGameApp
 import io.github.rafaelnaip.easyboardgame.ui.theme.EbgTheme
+import java.util.Locale
 
-/** Entry point: the catalog, loaded from the EasyBoardGame server. Dark theme only, like the site. */
+/** Entry point: wires the real server, HTTP and the Keystore-backed key into the screens. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val loader = CatalogLoader(BuildConfig.SERVER_URL, UrlConnectionHttp())
+        val store = ApiKeyStore(getSharedPreferences("byok", Context.MODE_PRIVATE), KeystoreCipher())
+        val deps = AppDeps(
+            loadCatalog = CatalogLoader(BuildConfig.SERVER_URL, UrlConnectionHttp())::load,
+            sendChat = ChatClient(BuildConfig.SERVER_URL)::send,
+            keys = object : KeyAccess {
+                override fun load() = store.load()
+                override fun save(key: String) = store.save(key)
+                override fun clear() = store.clear()
+            },
+            locale = serverLocale(Locale.getDefault()),
+        )
         setContent {
             EbgTheme {
                 Surface(Modifier.fillMaxSize()) {
-                    val vm: CatalogViewModel = viewModel(
-                        factory = viewModelFactory { initializer { CatalogViewModel(loader::load) } },
-                    )
-                    val state by vm.state.collectAsState()
-                    CatalogScreen(state, onRetry = vm::retry, modifier = Modifier.safeDrawingPadding())
+                    EasyBoardGameApp(deps, Modifier.safeDrawingPadding())
                 }
             }
         }

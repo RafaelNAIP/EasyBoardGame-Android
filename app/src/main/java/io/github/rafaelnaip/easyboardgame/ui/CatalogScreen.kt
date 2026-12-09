@@ -27,12 +27,17 @@ import io.github.rafaelnaip.easyboardgame.catalog.Game
 
 /** The catalog: loading, the list of games, or a failure with a retry button. */
 @Composable
-fun CatalogScreen(state: CatalogState, onRetry: () -> Unit, modifier: Modifier = Modifier) {
-    Box(modifier) { CatalogContent(state, onRetry) }
+fun CatalogScreen(
+    state: CatalogState,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier,
+    onOpenGame: (Game) -> Unit = {},
+) {
+    Box(modifier) { CatalogContent(state, onRetry, onOpenGame) }
 }
 
 @Composable
-private fun CatalogContent(state: CatalogState, onRetry: () -> Unit) {
+private fun CatalogContent(state: CatalogState, onRetry: () -> Unit, onOpenGame: (Game) -> Unit) {
     when (state) {
         CatalogState.Loading -> Centered { Text(stringResource(R.string.catalog_loading)) }
         is CatalogState.Failed -> Centered {
@@ -49,15 +54,15 @@ private fun CatalogContent(state: CatalogState, onRetry: () -> Unit) {
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    items(state.games, key = { it.id }) { GameCard(it) }
+                    items(state.games, key = { it.id }) { GameCard(it, onClick = { onOpenGame(it) }) }
                 }
             }
     }
 }
 
 @Composable
-private fun GameCard(game: Game) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+private fun GameCard(game: Game, onClick: () -> Unit) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(game.name, style = MaterialTheme.typography.titleMedium)
             game.description?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
